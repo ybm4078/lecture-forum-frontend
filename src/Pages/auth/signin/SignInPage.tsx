@@ -13,9 +13,11 @@ import { type LoginInputType, loginSchema } from "../../../schemas/auth/loginSch
 import { zodResolver } from "@hookform/resolvers/zod";
 import axioslnstance from "../../../api/axioslnstance.ts";
 import * as axios from "axios";
+import { useAuthState } from "../../../stores/authStore.ts";
 
 function SignInPage() {
     const navigate = useNavigate();
+    const { login } = useAuthState();
 
     const {
         register,
@@ -32,12 +34,13 @@ function SignInPage() {
             const response = await axioslnstance.post("/user/login", input);
             // axios를 사용한 응답값 response는 response.data에 실제 백엔드가 응답한 데이터가 담겨 있음
             //    response.data === HTTP 메세지 body영역의 내용
-            const tokin = response.data.token;
+            const {user, token} = response.data;
+            login(user,token);
 
             // 백엔드에서 신분증을 발급하는 일은 login이라는 행위를 할 때에만 발급이 됨
-            // 이 taken(신분증)을 어딘가(ContextAPI든, locakStorage든) 에 저장해서
+            // 이 taken(신분증)을 어딘가(ContextAPI든, localStorage든) 에 저장해서
             // 사용자가 백엔드에 요청을 할 떄마다 꺼내서 Request에 넣어서 요청 해야함
-            localStorage.setItem("accessToken", tokin);
+            localStorage.setItem("accessToken", token);
             alert("로그인에 성공했습니다.");
             navigate("/");
         } catch (error) {
