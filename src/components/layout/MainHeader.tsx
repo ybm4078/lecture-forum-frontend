@@ -3,8 +3,7 @@ import { Link } from "react-router";
 import { IoIosChatbubbles } from "react-icons/io";
 import Button from "../common/button/Button.tsx";
 import { IoMoon, IoSunny } from "react-icons/io5";
-import { useContext } from "react";
-import { ThemeContext } from "../../context/theme/ThemeContext.ts";
+import { useThemeStore } from "../../stores/themeStore.ts";
 
 const HeaderContainer = styled.header`
     width: 100%;
@@ -40,8 +39,7 @@ const NavGroup = styled.nav`
 `;
 
 function MainHeader() {
-    const context = useContext(ThemeContext);
-    if (!context) throw new Error("Provider 안에서 사용해주세요");
+    const { theme, onChangeTheme } = useThemeStore();
 
     return (
         <HeaderContainer>
@@ -52,10 +50,10 @@ function MainHeader() {
                 </Logo>
                 <NavGroup>
                     <Button
-                        color={context.theme === "light" ? "warning" : "info"}
+                        color={theme === "light" ? "warning" : "info"}
                         variant={"icon"}
-                        onClick={context.onChangeTheme}>
-                        {context.theme === "light" ? <IoSunny size={20} /> : <IoMoon size={20} />}
+                        onClick={onChangeTheme}>
+                        {theme === "light" ? <IoSunny size={20} /> : <IoMoon size={20} />}
                     </Button>
                     <Button as={Link} to={"/auth/signin"} color={"secondary"} variant={"text"}>
                         로그인
@@ -66,6 +64,7 @@ function MainHeader() {
                 </NavGroup>
             </HeaderInner>
         </HeaderContainer>
-    );}
+    );
+}
 
 export default MainHeader;

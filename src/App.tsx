@@ -1,34 +1,21 @@
-import GlobalStyle from "./styles/GlobalStyle.ts";
-import {ThemeProvider} from "styled-components";
-import {RouterProvider} from "react-router";
+
+import { ThemeProvider } from "styled-components";
 import { darkTheme, lightTheme } from "./styles/theme.ts";
+import { RouterProvider } from "react-router";
 import GetRouter from "./Router/GetRouter.tsx";
-import { ThemeContext } from "./context/theme/ThemeContext.ts";
-import { useEffect, useState } from "react";
+import { useThemeStore } from "./stores/themeStore.ts";
+import GlobalStyle from "./styles/GlobalStyle.ts";
+
 
 function App() {
-    const [theme, setTheme] = useState<"light" | "dark">(() => {
-        const savedTheme = localStorage.getItem("theme");
-        return savedTheme === "dark" ? "dark" : "light";
-    });
+    const { theme } = useThemeStore();
 
-    useEffect(() => {
-        localStorage.setItem("theme", theme);
-    }, [theme]);
-
-    const onChangeTheme = () => {
-        setTheme(prev => {
-            return prev === "dark" ? "light" : "dark";
-        });
-    };
-
-  return (
-      <ThemeContext.Provider value={{theme,onChangeTheme}}>
-          <ThemeProvider theme={theme === "light" ? lightTheme : darkTheme}>
-              <GlobalStyle />
-              <RouterProvider router={GetRouter} />
-          </ThemeProvider>
-      </ThemeContext.Provider>
-  );
+    return (
+        <ThemeProvider theme={theme === "light" ? lightTheme : darkTheme}>
+            <GlobalStyle />
+            <RouterProvider router={GetRouter} />
+        </ThemeProvider>
+    );
 }
+
 export default App;
