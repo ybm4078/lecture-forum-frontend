@@ -40,7 +40,7 @@ function SignInPage() {
             // 백엔드에서 신분증을 발급하는 일은 login이라는 행위를 할 때에만 발급이 됨
             // 이 taken(신분증)을 어딘가(ContextAPI든, localStorage든) 에 저장해서
             // 사용자가 백엔드에 요청을 할 떄마다 꺼내서 Request에 넣어서 요청 해야함
-            localStorage.setItem("accessToken", token);
+            // localStorage.setItem("accessToken", token);
             alert("로그인에 성공했습니다.");
             navigate("/");
         } catch (error) {

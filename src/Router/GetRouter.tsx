@@ -3,6 +3,7 @@ import MainLayout from "../layouts/MainLayout.tsx";
 import HomePage from "../Pages/HomePage.tsx";
 import SignUpPage from "../Pages/auth/signup/SignUpPage.tsx";
 import SignInPage from "../Pages/auth/signin/SignInPage.tsx";
+import AdminLayout from "../layouts/AdminLayout.tsx";
 
 const router = createBrowserRouter([
     {
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
                 ],
             },
         ],
+    },
+    {
+        path: "/admin",
+        element: <AdminLayout />
     },
 ]);
 

@@ -4,6 +4,7 @@ import { IoIosChatbubbles } from "react-icons/io";
 import Button from "../common/button/Button.tsx";
 import { IoMoon, IoSunny } from "react-icons/io5";
 import { useThemeStore } from "../../stores/themeStore.ts";
+import { useAuthState } from "../../stores/authStore.ts";
 
 const HeaderContainer = styled.header`
     width: 100%;
@@ -40,6 +41,7 @@ const NavGroup = styled.nav`
 
 function MainHeader() {
     const { theme, onChangeTheme } = useThemeStore();
+    const { isLoggedIn,logout } = useAuthState();
 
     return (
         <HeaderContainer>
@@ -55,12 +57,30 @@ function MainHeader() {
                         onClick={onChangeTheme}>
                         {theme === "light" ? <IoSunny size={20} /> : <IoMoon size={20} />}
                     </Button>
-                    <Button as={Link} to={"/auth/signin"} color={"secondary"} variant={"text"}>
-                        로그인
-                    </Button>
-                    <Button as={Link} to={"/auth/signup"} color={"primary"} variant={"contained"}>
-                        회원가입
-                    </Button>
+                    {isLoggedIn ? (
+                        <>
+                            <Button color={"error"} variant={"contained"} onClick={logout} >
+                                로그아웃
+                            </Button>
+                        </>
+                    ) : (
+                        <>
+                            <Button
+                                as={Link}
+                                to={"/auth/signin"}
+                                color={"secondary"}
+                                variant={"text"}>
+                                로그인
+                            </Button>
+                            <Button
+                                as={Link}
+                                to={"/auth/signup"}
+                                color={"primary"}
+                                variant={"contained"}>
+                                회원가입
+                            </Button>
+                        </>
+                    )}
                 </NavGroup>
             </HeaderInner>
         </HeaderContainer>
