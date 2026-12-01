@@ -32,6 +32,16 @@ const adminLoader = () => {
     }
 }
 
+const guestLoader = () => {
+    const { isLoggedIn } = useAuthState.getState();
+
+    if (isLoggedIn) {
+        return redirect("/");
+    }
+
+    return null;
+}
+
 const router = createBrowserRouter([
     {
         path: "/",
@@ -40,6 +50,7 @@ const router = createBrowserRouter([
             { index: true, element: <HomePage /> },
             {
                 path: "auth",
+                loader: guestLoader,
                 children: [
                     { path: "signin", element: <SignInPage /> },
                     { path: "signup", element: <SignUpPage /> },
@@ -50,7 +61,7 @@ const router = createBrowserRouter([
     {
         path: "/admin",
         loader: adminLoader,
-        element: <AdminLayout />
+        element: <AdminLayout />,
     },
 ]);
 
