@@ -4,6 +4,8 @@ import { IoIosChatbubbles } from "react-icons/io";
 import Button from "../../common/button/Button.tsx";
 import { IoMoon, IoSunny } from "react-icons/io5";
 import { useThemeStore } from "../../../stores/themeStore.ts";
+import { RoleType } from "../../../types/user.type.ts";
+import { FiSettings } from "react-icons/fi";
 import { useAuthState } from "../../../stores/authStore.ts";
 
 const HeaderContainer = styled.header`
@@ -41,7 +43,7 @@ const NavGroup = styled.nav`
 
 function MainHeader() {
     const { theme, onChangeTheme } = useThemeStore();
-    const { isLoggedIn,logout } = useAuthState();
+    const { isLoggedIn, user, logout } = useAuthState();
 
     return (
         <HeaderContainer>
@@ -59,7 +61,12 @@ function MainHeader() {
                     </Button>
                     {isLoggedIn ? (
                         <>
-                            <Button color={"error"} variant={"contained"} onClick={logout} >
+                            {user && user.role === RoleType.ADMIN && (
+                                <Button color={"primary"} variant={"icon"} as={Link} to={"/admin"}>
+                                    <FiSettings size={20} />
+                                </Button>
+                            )}
+                            <Button color={"error"} variant={"contained"} onClick={logout}>
                                 로그아웃
                             </Button>
                         </>
