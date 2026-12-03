@@ -14,8 +14,12 @@ const MainContainer = styled.main`
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
-    // 모바일처럼 화면이 줄어들었을 때 화면에 딱 붙지 않도록 하기 위해
-    padding: 40px 20px;
+    padding: 20px 10px;
+
+    /* 세로 중앙 고정 및 내부 요소 높이 확장을 위해 추가 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 `;
 
 function MainLayout() {

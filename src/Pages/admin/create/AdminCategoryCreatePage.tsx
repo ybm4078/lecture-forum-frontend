@@ -1,34 +1,33 @@
+import { useForm } from "react-hook-form";
+import { Link, useNavigate } from "react-router";
+import {
+    type AdminCreateCategoryInputType,
+    adminCreateCategorySchema,
+} from "../../../schemas/admin/category/adminCreateCategorySchema.ts";
+import { zodResolver } from "@hookform/resolvers/zod";
+import adminCategoryApi from "../../../api/admin/adminCategoryApi.ts";
+import * as axios from "axios";
+import SelectGroup, { type OptionType } from "../../../components/common/select/SelectGroup.tsx";
+import { CategoryState } from "../../../types/category.type.ts";
 import {
     AdminButtonGroup,
     AdminContainer,
     AdminForm,
     AdminPageHeader,
     AdminTitle,
-} from "../../../styles/AdminSTyles.tsx";
+} from "../../../styles/AdminStyles.tsx";
 import Card from "../../../components/common/card/Card.tsx";
 import InputGroup from "../../../components/common/input/InputGroup.tsx";
 import Button from "../../../components/common/button/Button.tsx";
-import { Link, useNavigate } from "react-router";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-    type AdminCreateCategoryInputType,
-    adminCreateCategorySchema,
-} from "../../../schemas/admin/category/adminCreateCategorySchema.ts";
-
-import SelectGroup, {
-    type OptionType,
-} from "../../../components/common/select/SelectGroup.tsx";
-import { CategoryState } from "../../../types/createCategory.ts";
-import axiosInstance from "../../../api/axiosInstance.ts";
-import * as axios from "axios";
 
 
 function AdminCategoryCreatePage() {
     const navigate = useNavigate();
-    // 화면을 다 만들었는데, 이제 기능 코드를 작성하기 위해서는 (input에 대한 관리)2가지 방법 중에 하나를 선택
-    // 1. 입력이 하나 밖에 없는데 구지 react-hook-form을 써야 되는가? 그냥 state로 할까?
+    // 화면을 다 만들었는데, 이제 기능 코드를 작성하기 위해서는 (input에 대한 관리) 2가지 방법 중에 하나를 선택
+    // 1. 입력이 하나 밖에 없는데 구지 react-hook-form을 써야되는가? 그냥 state로 할까?
     // 2. 그래도 react-hook-form을 사용할까?
+
+    // 그래도 react-hook-form을 사용하자
 
     const {
         register,
@@ -40,19 +39,18 @@ function AdminCategoryCreatePage() {
         mode: "onBlur",
     });
 
-    const onSubmit = async (input:AdminCreateCategoryInputType) => {
+    const onSubmit = async (input: AdminCreateCategoryInputType) => {
         try {
-            await axiosInstance.post("/admin/category", input);
+            await adminCategoryApi.createCategory(input);
             navigate("/admin/category");
-        }catch (error) {
-            if (axios.isAxiosError(error) &&
-                error.response?.status === 409) {
-                setError("name", {message: "이미 존재하는 카테고리 이름입니다"});
+        } catch (error) {
+            if (axios.isAxiosError(error) && error.response?.status === 409) {
+                setError("name", { message: "이미 존재하는 카테고리 이름입니다" });
             } else {
-                alert("카테고리 생성 중 오류가 발생했습니다.")
+                alert("카테고리 생성 중 오류가 발생했습니다.");
             }
         }
-    }
+    };
 
     const options: OptionType[] = [
         { value: CategoryState.ACTIVE, text: "활성화" },
@@ -64,6 +62,7 @@ function AdminCategoryCreatePage() {
             <AdminPageHeader>
                 <AdminTitle>새 카테고리 추가</AdminTitle>
             </AdminPageHeader>
+
             <Card padding={"32px"}>
                 <AdminForm onSubmit={handleSubmit(onSubmit)}>
                     <InputGroup
@@ -80,7 +79,7 @@ function AdminCategoryCreatePage() {
                         errorMessage={errors.status?.message}
                         options={options}
                     />
-                    <AdminButtonGroup $align={"right"}>
+                    <AdminButtonGroup $align={"center"}>
                         <Button
                             color={"secondary"}
                             variant={"text"}
@@ -101,4 +100,5 @@ function AdminCategoryCreatePage() {
         </AdminContainer>
     );
 }
+
 export default AdminCategoryCreatePage;
