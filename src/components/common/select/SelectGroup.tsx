@@ -3,7 +3,7 @@ import { ErrorMessage, Group, Label } from "../group/Group.tsx";
 import Select from "./Select.tsx";
 import type { SelectHTMLAttributes } from "react";
 
-export type optionsType = {
+export type OptionType = {
     text: string;
     value: string;
     selected?: boolean;
@@ -14,7 +14,7 @@ interface Props extends SelectHTMLAttributes<HTMLSelectElement> {
     errorMessage?: string;
     id?: string;
     registerObj?: UseFormRegisterReturn;
-    options: optionsType[];
+    options: OptionType[];
 }
 
 

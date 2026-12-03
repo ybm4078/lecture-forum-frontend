@@ -11,7 +11,7 @@ import InputGroup from "../../../components/common/input/InputGroup.tsx";
 import Button from "../../../components/common/button/Button.tsx";
 import { type LoginInputType, loginSchema } from "../../../schemas/auth/loginSchema.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
-import axioslnstance from "../../../api/axioslnstance.ts";
+import axioslnstance from "../../../api/axiosInstance.ts";
 import * as axios from "axios";
 import { useAuthState } from "../../../stores/authStore.ts";
 

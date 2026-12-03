@@ -6,7 +6,7 @@ import SelectGroup from "../../../components/common/select/SelectGroup.tsx";
 import { GenderType } from "../../../types/user.type.ts";
 import Button from "../../../components/common/button/Button.tsx";
 import { useNavigate } from "react-router";
-import axioslnstance from "../../../api/axioslnstance.ts";
+import axioslnstance from "../../../api/axiosInstance.ts";
 import * as axios from "axios";
 import {
     AuthContainer,
