@@ -3,22 +3,22 @@ import { Link, useNavigate } from "react-router";
 import {
     type AdminCreateCategoryInputType,
     adminCreateCategorySchema,
-} from "../../../schemas/admin/category/adminCreateCategorySchema.ts";
+} from "../../../../schemas/admin/category/adminCreateCategorySchema.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
-import adminCategoryApi from "../../../api/admin/adminCategoryApi.ts";
+import adminCategoryApi from "../../../../api/admin/adminCategoryApi.ts";
 import * as axios from "axios";
-import SelectGroup, { type OptionType } from "../../../components/common/select/SelectGroup.tsx";
-import { CategoryState } from "../../../types/category.type.ts";
+import SelectGroup, { type OptionType } from "../../../../components/common/select/SelectGroup.tsx";
+import { CategoryState } from "../../../../types/category.type.ts";
 import {
     AdminButtonGroup,
     AdminContainer,
     AdminForm,
     AdminPageHeader,
     AdminTitle,
-} from "../../../styles/AdminStyles.tsx";
-import Card from "../../../components/common/card/Card.tsx";
-import InputGroup from "../../../components/common/input/InputGroup.tsx";
-import Button from "../../../components/common/button/Button.tsx";
+} from "../../../../styles/AdminStyles.tsx";
+import Card from "../../../../components/common/card/Card.tsx";
+import InputGroup from "../../../../components/common/input/InputGroup.tsx";
+import Button from "../../../../components/common/button/Button.tsx";
 
 
 function AdminCategoryCreatePage() {
