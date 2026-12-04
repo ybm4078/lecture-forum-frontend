@@ -22,7 +22,13 @@ import adminCategoryApi from "../../../../api/admin/adminCategoryApi.ts";
 function AdminCategoryEditPage() {
     const navigate = useNavigate();
     const { id } = useParams<{ id: string }>();
-
+    if (!id) {
+        navigate("/admin/category");
+    }
+    const parseId = Number(id);
+    if (isNaN(parseId)) {
+        navigate("/admin/category");
+    }
     // 수정 화면은,
     // 수정하려고 하는 하나의 데이터를 백엔드에게 받아와서 그 내용을 input들에게 넣어줘야 함
     // 원래 하던건, state를 만들고 그 state를 업데이트하는 거였는데
@@ -66,7 +72,7 @@ function AdminCategoryEditPage() {
 
     const onSubmit = async (input: AdminEditCategoryInputType) => {
         try {
-            // 수정 API로 변경
+            await adminCategoryApi.updateCategory(parseId, input);
             navigate("/admin/category");
         } catch (error) {
             if (axios.isAxiosError(error) && error.response?.status === 409) {

@@ -4,6 +4,7 @@ import axiosInstance from "../axiosInstance.ts";
 
 import type { AdminCreateCategoryInputType } from "../../schemas/admin/category/adminCreateCategorySchema.ts";
 import type { Category } from "../../types/category.type.ts";
+import type { AdminEditCategoryInputType } from "../../schemas/admin/category/adminEditCategorySchema.ts";
 
 const fetchCategoryList = async (): Promise<Category[]> => {
     const response = await axiosInstance.get("/admin/category");
@@ -12,6 +13,14 @@ const fetchCategoryList = async (): Promise<Category[]> => {
 
 const fetchCategoryById = async (id:number):Promise<Category> => {
     const response = await axiosInstance.get(`/admin/category/${id}`);
+    return response.data.data;
+};
+
+// updateCategory를 실행하면 반환되는 타입이 Promise<Category>
+// async - await을 쓰거나, then - catch를 쓴다는건, 이 함수를 실행한 반환값은 비동기함수의 결과물
+// 비동기ㅎ마수를 통해 만들어진 결과물 반환타입에 대해 알려줄 때 Promise<Category>
+const updateCategory = async (id: number,input: AdminEditCategoryInputType):Promise<Category> => {
+    const response = await axiosInstance.patch(`/admin/category/${id}`, input);
     return response.data.data;
 };
 
@@ -28,6 +37,7 @@ const toggleCategoryStatus = async (id: number): Promise<Category> => {
 export default {
     fetchCategoryList,
     fetchCategoryById,
+    updateCategory,
     createCategory,
     toggleCategoryStatus,
 };
