@@ -17,7 +17,7 @@ const AdminMain = styled.main`
 `;
 
 const AdminContentInner = styled.div`
-    max-width: 1200px;
+    max-width: 1000px;
     margin: 0 auto;
     width: 100%;
 `;

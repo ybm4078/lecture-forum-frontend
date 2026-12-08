@@ -3,10 +3,10 @@ import { useForm } from "react-hook-form";
 import { type CreateUserInputType, createUserSchema } from "../../../schemas/auth/signUpSchema.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
 import SelectGroup from "../../../components/common/select/SelectGroup.tsx";
-import { GenderType } from "../../../types/user.type.ts";
+import { genderOptions} from "../../../types/user.type.ts";
 import Button from "../../../components/common/button/Button.tsx";
 import { useNavigate } from "react-router";
-import axioslnstance from "../../../api/axiosInstance.ts";
+import axiosInstance from "../../../api/axiosInstance.ts";
 import * as axios from "axios";
 import {
     AuthContainer,
@@ -38,10 +38,7 @@ function SignUpPage() {
         mode: "onBlur",     // 언제 검증할 것인가를 정하는 옵션
     });
 
-    const options = [
-        { text: "남자", value: GenderType.MALE },
-        { text: "여자", value: GenderType.FEMALE },
-    ];
+
     const onSubmit = async (input: CreateUserInputType) => {
         // 입력된 정보(input)을 가지고 백엔드에거 요청
         // 앞으로 fetch를 사용하지 않을것임. axios 패키지를 이용할 것임
@@ -56,7 +53,7 @@ function SignUpPage() {
             // fetch()로 통신하면, 백엔드가 전달해주는 response가 존재하기만 하면 성공으로 판단하지만,
             // axios로 통신을 하면, 백엔드가 2xx대 성공 코드를 전달해주어야만 성공으로 판단함
             // 이외의 실패는 catch로 처리해줘야 함
-            await axioslnstance.post("/user/create", submitData);
+            await axiosInstance.post("/user/create", submitData);
 
             // 성공을 했을 때 백엔드가 전달해준 내용은 response.data에 객체 상태로 존재함
             // (axios는 파싱(가공)을 자동으로 해줌)
@@ -136,7 +133,7 @@ function SignUpPage() {
                     id={"gender"}
                     errorMessage={errors.gender?.message}
                     registerObj={register("gender")}
-                    options={options}
+                    options={genderOptions}
                 />
 
                 {errors.root && <AuthRootErrorMessage>{errors.root.message}</AuthRootErrorMessage>}
