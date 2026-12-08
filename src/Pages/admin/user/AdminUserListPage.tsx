@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { RoleType, type User } from "../../../types/user.type.ts";
 import adminUserApi from "../../../api/admin/adminUserApi.ts";
 import {
+    AdminButtonGroup,
     AdminContainer,
     AdminLoadingText,
     AdminPageHeader,
@@ -113,8 +114,20 @@ function AdminUserListPage() {
                                             {item.deletedAt ? "탈퇴" : "정상"}
                                         </Badge>
                                     </AdminTd>
-                                    <AdminTd>{new Date(item.createdAt).toLocaleDateString()}</AdminTd>
-                                    <AdminTd>기능</AdminTd>
+                                    <AdminTd>
+                                        {new Date(item.createdAt).toLocaleDateString()}
+                                    </AdminTd>
+                                    <AdminTd>
+                                        <AdminButtonGroup $align={"center"}>
+                                            <Button
+                                                color={"info"}
+                                                variant={"icon"}
+                                                as={Link}
+                                                to={`/admin/user/${item.id}`}>
+                                                기능
+                                            </Button>
+                                        </AdminButtonGroup>
+                                    </AdminTd>
                                 </tr>
                             ))}
                         </tbody>
