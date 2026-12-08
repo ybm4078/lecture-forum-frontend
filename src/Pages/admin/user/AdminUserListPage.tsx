@@ -52,9 +52,17 @@ function AdminUserListPage() {
                 setLoading(false);
             }
         };
+        // 사용자의 스크롤을 이동시키는 명령
+        window.scrollTo({top:0, behavior: "smooth"});
 
         loadList().then(() => {});
     }, [page]);
+
+    // 페이지 번호(매개변수)를 통해 page 라는 쿼리스트링 값은 변화시키는 핸들러
+    const handlePageChange = (page: number) => {
+        searchParams.set("page",page.toString()); // 리액트가 관리중인 searchParams 라는 state 값을 업데이트
+        setSearchParams(searchParams)  // 실제 주소를 그 state의 값으로 업데이트
+    }
 
     return (
         <AdminContainer>
@@ -117,7 +125,7 @@ function AdminUserListPage() {
                 currentPage={page}
                 totalPage={totalPage}
                 maxVisiblePages={11}
-                onPageChange={() => {}}
+                onPageChange={handlePageChange}
             />
         </AdminContainer>
     );
