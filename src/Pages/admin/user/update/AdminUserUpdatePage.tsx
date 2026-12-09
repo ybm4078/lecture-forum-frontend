@@ -29,8 +29,8 @@ function AdminUserUpdatePage() {
     const { id } = useParams<{ id: string }>();
 
     const {
-        register,
-        handleSubmit,
+        register, // input에 react-hook-form이 관리하고 있는 state를 연결하는 도구 등록 기능
+        handleSubmit, // 제출 직전, 최종 검증하고 통과되면 그 뒤에 우리가 써 놓은 함수로 입력값 전달
         setError,
         setValues,
         formState: { errors, isSubmitting },
@@ -77,9 +77,17 @@ function AdminUserUpdatePage() {
                 ...etc,
                 password: prevPW !== "" ? prevPW : undefined,
             };
-            await adminUserApi.updateUser(Number(id), sendData);
+            const user = await adminUserApi.updateUser(Number(id), sendData);
             alert("사용자 정보 수정이 완료되었습니다.");
-            navigate("/admin/user");
+            // setValue("password", "");   // 업데이트가 끝났으니, 지금 입력된 것들이 최신이라고 치고 진행
+            setValues({
+                password: "",
+                nickname: user.nickname,
+                email: user.email,
+                phoneNumber: user.phoneNumber,
+                gender: user.gender,
+                role: user.role,
+            });
         } catch (error) {
             console.log(error);
             setError("root", { message: "사용자 정보 수정이 실패 되었습니다." });
