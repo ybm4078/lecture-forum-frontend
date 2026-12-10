@@ -14,12 +14,10 @@ const MainContainer = styled.main`
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
-    padding: 20px 10px;
+    padding: 40px 20px;
 
     /* 세로 중앙 고정 및 내부 요소 높이 확장을 위해 추가 */
     display: flex;
-    flex-direction: column;
-    justify-content: center;
 `;
 
 function MainLayout() {

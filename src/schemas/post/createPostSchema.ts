@@ -1,0 +1,26 @@
+import { z } from "zod";
+
+export const createPostSchema = z.object({
+    title: z.string().min(1, "제목을 입력해주세요"),
+    content: z.string().min(1, "내용을 입력해주세요."),
+    categoryId: z.number().positive("유효한 카데고리 ID가 필요합니다."),
+    option1Text: z
+        .union([z.literal(""), z.string().max(50, "투표 선택지 내용은 50자 이하로 입력해주세요")])
+        .optional(),
+    option2Text: z
+        .union([z.literal(""), z.string().max(50, "투표 선택지 내용은 50자 이하로 입력해주세요")])
+        .optional(),
+})
+    // .refine(함수)
+    // .refine(data => {}     data 자리에는 사용자가 입력함 값이 들어옴)
+    .refine(data => {
+        const hasOpt1 = !!data.option1Text?.trim();
+        const hasOpt2 = !!data.option2Text?.trim();
+        return  hasOpt1 && hasOpt2
+    }, {
+        path: ["root"],
+        message : "투표기능을 사용할려면 1번 할목과 2번 학목을 모두 입력해야 합니다"
+    })
+;
+
+export type CreatePostInputType = z.infer<typeof createPostSchema>;

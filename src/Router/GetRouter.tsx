@@ -12,6 +12,8 @@ import AdminCategoryEditPage from "../Pages/admin/category/adit/AdminCategoryEdi
 import AdminUserListPage from "../Pages/admin/user/AdminUserListPage.tsx";
 import AdminUserCreatePage from "../Pages/admin/user/create/AdminUserCreatePage.tsx";
 import AdminUserUpdatePage from "../Pages/admin/user/update/AdminUserUpdatePage.tsx";
+import PostListPage from "../Pages/post/PostListPage.tsx";
+import PostCreatePage from "../Pages/post/create/PostCreatePage.tsx";
 
 // express (백엔드)에서 처럼, 검증 절차를 통해 사용자의 집입을 막을 필요가 있음
 // react-router 패키지에서는 "로더(loader)" 라는 기능을 제공함
@@ -38,11 +40,24 @@ const adminLoader = () => {
     }
 }
 
+// 비회원만 들어갈수 있게 만든 로더
 const guestLoader = () => {
     const { isLoggedIn } = useAuthState.getState();
 
     if (isLoggedIn) {
         return redirect("/");
+    }
+
+    return null;
+}
+
+// 회원만 들어갈수 있게 만든 로더
+const userLoader = () => {
+    const { isLoggedIn } = useAuthState.getState();
+
+    if (!isLoggedIn) {
+        alert("로그인이 필요합니다.");
+        return redirect("/auth/signin");
     }
 
     return null;
@@ -62,6 +77,14 @@ const router = createBrowserRouter([
                     { path: "signup", element: <SignUpPage /> },
                 ],
             },
+            { path: "category/:id", element: <PostListPage /> },
+            {
+                path: "post",
+                loader:userLoader,
+                children: [
+                    { path:"create/:categoryId", element: <PostCreatePage />}
+                ]
+            }
         ],
     },
     {
