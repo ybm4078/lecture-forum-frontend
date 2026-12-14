@@ -6,7 +6,7 @@ import { IoMoon, IoSunny } from "react-icons/io5";
 import { useThemeStore } from "../../../stores/themeStore.ts";
 import { RoleType } from "../../../types/user.type.ts";
 import { FiSettings } from "react-icons/fi";
-import { useAuthState } from "../../../stores/authStore.ts";
+import { useAuthStore } from "../../../stores/authStore.ts";
 import { useEffect, useState } from "react";
 import type { Category } from "../../../types/category.type.ts";
 import categoryApi from "../../../api/user/categoryApi.ts";
@@ -62,7 +62,7 @@ const NavGroup = styled.nav`
 
 function MainHeader() {
     const { theme, onChangeTheme } = useThemeStore();
-    const { isLoggedIn, user, logout } = useAuthState();
+    const { isLoggedIn, user, logout } = useAuthStore();
 
     const [ list, setList ] = useState<Category[]>([]);
     // 지금까지 했었던 loading state는 필수적으로 처리해야되는 건 아님

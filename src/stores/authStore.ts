@@ -14,12 +14,16 @@ type AuthState = {
     logout: VoidFunction;    // token과 user의 항목의 값을 배우고, isLoggedIn을 false로 바꾸는 일
 };
 
-export const useAuthState = create<AuthState>()(
-    persist(set => ({
-        isLoggedIn: false,
-        token: null,
-        user: null,
-        login: (user: User, token: string) => set({ isLoggedIn: true, user: user, token: token }),
-        logout: () => set({ isLoggedIn: false, token: null,user: null }),
-    }), {name: "auth-state"}),
+export const useAuthStore = create<AuthState>()(
+    persist(
+        set => ({
+            isLoggedIn: false,
+            token: null,
+            user: null,
+            login: (user: User, token: string) =>
+                set({ isLoggedIn: true, user: user, token: token }),
+            logout: () => set({ isLoggedIn: false, token: null, user: null }),
+        }),
+        { name: "auth-state" },
+    ),
 );

@@ -4,7 +4,7 @@ import HomePage from "../Pages/HomePage.tsx";
 import SignUpPage from "../Pages/auth/signup/SignUpPage.tsx";
 import SignInPage from "../Pages/auth/signin/SignInPage.tsx";
 import AdminLayout from "../layouts/AdminLayout.tsx";
-import { useAuthState } from "../stores/authStore.ts";
+import { useAuthStore } from "../stores/authStore.ts";
 import { RoleType } from "../types/user.type.ts";
 import AdminCategoryListPage from "../Pages/admin/category/AdminCategoryListPage.tsx";
 import AdminCategoryCreatePage from "../Pages/admin/category/create/AdminCategoryCreatePage.tsx";
@@ -15,6 +15,7 @@ import AdminUserUpdatePage from "../Pages/admin/user/update/AdminUserUpdatePage.
 import PostListPage from "../Pages/post/PostListPage.tsx";
 import PostCreatePage from "../Pages/post/create/PostCreatePage.tsx";
 import PostDetailPage from "../Pages/post/detail/PostDetailPage.tsx";
+import PostUpdatePage from "../Pages/post/update/PostUpdatePage.tsx";
 
 // express (백엔드)에서 처럼, 검증 절차를 통해 사용자의 집입을 막을 필요가 있음
 // react-router 패키지에서는 "로더(loader)" 라는 기능을 제공함
@@ -23,12 +24,12 @@ import PostDetailPage from "../Pages/post/detail/PostDetailPage.tsx";
 
 const adminLoader = () => {
     // zustand가 저장하고 있는 회원 정보에 접근해서 user.role 을 확인해야 함
-    // 컴포넌트(화면)에서는 const { user } = useAuthState(); 로 꺼내올 수 있었음
+    // 컴포넌트(화면)에서는 const { user } = useAuthStore(); 로 꺼내올 수 있었음
 
     // 이 '라우터' 파일은 화면을 띄우기 직전의 상황
-    const { user,isLoggedIn } = useAuthState.getState();
+    const { user, isLoggedIn } = useAuthStore.getState();
     if (!isLoggedIn) {
-        alert("로그인이 필요합니다")
+        alert("로그인이 필요합니다");
 
         // 여기는 컴포넌트가 아님. useNavigate도 못 씀 (useNavigate는 프로그램이 그대로인 상황에 이동)
         // 컴포넌트가 아닌 함수에서 사용자를 강제 이동 시키는 명령어 자바스크립트 내장함수 redirect()
@@ -36,14 +37,14 @@ const adminLoader = () => {
     }
 
     if (user?.role !== RoleType.ADMIN) {
-        alert("관리자만 접근할 수 있는 페이지입니다.")
+        alert("관리자만 접근할 수 있는 페이지입니다.");
         return redirect("/");
     }
 }
 
 // 비회원만 들어갈수 있게 만든 로더
 const guestLoader = () => {
-    const { isLoggedIn } = useAuthState.getState();
+    const { isLoggedIn } = useAuthStore.getState();
 
     if (isLoggedIn) {
         return redirect("/");
@@ -54,7 +55,7 @@ const guestLoader = () => {
 
 // 회원만 들어갈수 있게 만든 로더
 const userLoader = () => {
-    const { isLoggedIn } = useAuthState.getState();
+    const { isLoggedIn } = useAuthStore.getState();
 
     if (!isLoggedIn) {
         alert("로그인이 필요합니다.");
@@ -81,12 +82,13 @@ const router = createBrowserRouter([
             { path: "category/:id", element: <PostListPage /> },
             {
                 path: "post",
-                loader:userLoader,
+                loader: userLoader,
                 children: [
-                    { path:"create/:categoryId", element: <PostCreatePage />},
-                    { path:":id", element: <PostDetailPage />}
-                ]
-            }
+                    { path: "create/:categoryId", element: <PostCreatePage /> },
+                    { path: "update/:id", element: <PostUpdatePage /> },
+                    { path: ":id", element: <PostDetailPage /> },
+                ],
+            },
         ],
     },
     {

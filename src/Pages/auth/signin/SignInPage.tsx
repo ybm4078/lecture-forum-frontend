@@ -13,11 +13,11 @@ import { type LoginInputType, loginSchema } from "../../../schemas/auth/loginSch
 import { zodResolver } from "@hookform/resolvers/zod";
 import axioslnstance from "../../../api/axiosInstance.ts";
 import * as axios from "axios";
-import { useAuthState } from "../../../stores/authStore.ts";
+import { useAuthStore } from "../../../stores/authStore.ts";
 
 function SignInPage() {
     const navigate = useNavigate();
-    const { login } = useAuthState();
+    const { login } = useAuthStore();
 
     const {
         register,

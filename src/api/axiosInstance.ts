@@ -4,7 +4,7 @@
 // 그게 귀찮으니까 애초에 ""으로 논리합 처리해서 값이 없으면 ""이 변수에 들어가도록 함
 
 import * as axios from "axios";
-import { useAuthState } from "../stores/authStore.ts";
+import { useAuthStore } from "../stores/authStore.ts";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 
@@ -24,7 +24,7 @@ export default api
 api.interceptors.request.use(config => {
     // 우리가 프론트엔드 프로그램에서 신분증과 사용자 정보를 갖고 있느 AuthStore에서 토큰 정보를 꺼내다가
     // 매 요청 땨 나가는 req 택배 박스에 담아줘야 함
-    const { token } = useAuthState.getState();
+    const { token } = useAuthStore.getState();
 
     // 사용자가 로그린 하고 있을 때에도 발동, 로그인이 안되어져 있을 때에도 발동됨
     // 즉, token이 있을 수도 있고 없을 수도 있음
