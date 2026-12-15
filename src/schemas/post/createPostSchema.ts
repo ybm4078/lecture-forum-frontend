@@ -19,7 +19,7 @@ export const createPostSchema = z.object({
         return  hasOpt1 === hasOpt2
     }, {
         path: ["root"],
-        message : "투표기능을 사용할려면 1번 학목과 2번 학목을 모두 입력해야 합니다"
+        message : "투표기능을 사용할려면 1번 항목과 2번 항목을 모두 입력해야 합니다"
     })
 ;
 
