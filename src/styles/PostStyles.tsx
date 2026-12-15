@@ -31,20 +31,13 @@ export const PostInfo = styled.div`
     align-items: center;
     font-size: 14px;
     color: ${props => props.theme.color.text.disabled};
-`;
 
-export const DetailWrapper = styled.div`
-    background-color: ${props => props.theme.color.background.paper};
-    border-radius: 8px;
-    border: 1px solid ${props => props.theme.color.divider};
-    padding: 32px;
-    
     .left-info {
         display: flex;
         gap: 16px;
         align-items: center;
     }
-    
+
     .right-info {
         display: flex;
         gap: 16px;
@@ -59,6 +52,12 @@ export const DetailContent = styled.div`
     white-space: pre-wrap; // 줄바꿈 문자 \ n 을 실제 줄바꿈으로 화면에 처리
 `;
 
+export const DetailWrapper = styled.div`
+    background-color: ${props => props.theme.color.background.paper};
+    border-radius: 8px;
+    border: 1px solid ${props => props.theme.color.divider};
+    padding: 32px;
+`;
 
 export const DetailHeader = styled.div`
     margin-bottom: 24px;
@@ -66,15 +65,14 @@ export const DetailHeader = styled.div`
     border-bottom: 1px solid ${props => props.theme.color.divider};
 `;
 
-
 export const FormWrapper = styled.form`
     display: flex;
     flex-direction: column;
     gap: 24px;
     padding: 32px;
-    background-color: ${(props) => props.theme.color.background.paper};
+    background-color: ${props => props.theme.color.background.paper};
     border-radius: 8px;
-    border: 1px solid ${(props) => props.theme.color.divider};
+    border: 1px solid ${props => props.theme.color.divider};
 `;
 
 export const FormDivider = styled.hr`
@@ -152,15 +150,18 @@ export const BoardTd = styled.td<{ $align?: "left" | "center" | "right" }>`
     font-size: 15px;
     text-align: ${props => props.$align || "center"};
 
-    &.title-cell {      // 이 td 태그이면서, (and) title-cell라는 클래스가 적용되어져 있으면
+    &.title-cell {
+        // 이 td 태그이면서, (and) title-cell라는 클래스가 적용되어져 있으면
         text-align: left;
     }
-    
-    &.hover {}      //이 td 태그이면서, (and) 마우스 오버 중이면 이 css를 적용한다
+
+    &:hover {
+    } //이 td 태그이면서, (and) 마우스 오버 중이면 이 CSS를 적용한다
 `;
 
 export const BattleGround = styled.div`
     margin-top: 60px;
+    margin-bottom: 20px;
     padding: 32px;
     background-color: ${props => props.theme.color.background.default};
     border-radius: 12px;
@@ -184,7 +185,7 @@ export const VoteSection = styled.div`
     position: relative;
 `;
 
-export const VoteCard = styled.button<{$color:string}>`
+export const VoteCard = styled.button<{ $color: string }>`
     flex: 1;
     width: 100%;
     padding: 40px 20px;
@@ -202,7 +203,7 @@ export const VoteCard = styled.button<{$color:string}>`
     svg {
         color: ${props => props.$color};
     }
-    
+
     h3 {
         font-size: 20px;
         font-weight: 700;
@@ -214,16 +215,71 @@ export const VoteCard = styled.button<{$color:string}>`
     }
 `;
 
+export const ResultSection = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+`;
 
+export const ResultBarWrapper = styled.div`
+    display: flex;
+    width: 100%;
+    height: 60px;
+    border-radius: 30px;
+    overflow: hidden;
+    background-color: ${props => props.theme.color.divider};
+`;
 
+export const ResultBar = styled.div<{ $width: string; $color: string }>`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    transition: width 1s;
+    overflow: hidden;
+    white-space: nowrap; // 칸이 좁아져도 글자 줄바꿈이 일어나지 않도록 함
+    width: ${props => props.$width};
+    background-color: ${props => props.$color};
 
+    .label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
 
+    .percent {
+        font-size: 18px;
+    }
+`;
 
+export const ResultText = styled.p`
+    margin-top: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: ${props => props.theme.color.secondary};
+`;
 
+export const RevoteButton = styled.button`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin: 16px auto 0 auto;
+    padding: 8px 16px;
+    font-weight: 600;
+    color: ${props => props.theme.color.secondary};
+    background-color: transparent;
+    border: 1px solid ${props => props.theme.color.divider};
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
 
-
-
-
-
-
-
+    &:hover {
+        background-color: ${props => props.theme.color.background.default};
+        border-color: ${props => props.theme.color.secondary};
+        color: ${props => props.theme.color.text.default};
+    }
+`;

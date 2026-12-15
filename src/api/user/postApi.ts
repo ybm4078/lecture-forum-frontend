@@ -1,6 +1,6 @@
 import axiosInstance from "../axiosInstance.ts";
 import type { CreatePostInputType } from "../../schemas/post/createPostSchema.ts";
-import type { Post } from "../../types/post.type.ts";
+import type { Post, Vote } from "../../types/post.type.ts";
 import type { PaginationResponseType } from "../../types/common.type.ts";
 import type { UpdatePostInputType } from "../../schemas/post/updatePostSchema.ts";
 
@@ -18,10 +18,15 @@ const fetchPostList = async (
     return response.data.data;
 };
 
-const fetchPostById = async (id: number):Promise<Post> => {
+const fetchPostById = async (
+    id: number,
+): Promise<{
+    post: Post;
+    vote: Vote;
+}> => {
     const response = await axiosInstance.get(`/post/${id}`);
     return response.data.data;
-}
+};
 
 const updatePost = async (id: number, input: UpdatePostInputType): Promise<Post> => {
     const response = await axiosInstance.patch(`/post/${id}`, input);
@@ -39,6 +44,9 @@ const votePost = async (id:number, option: 1 | 2) => {
 
 }
 
+const cancelVote = async (id:number) => {
+    await axiosInstance.delete(`/post/${id}/vote`);
+}
 
 export default {
     createPost,
@@ -47,4 +55,5 @@ export default {
     updatePost,
     deletePost,
     votePost,
+    cancelVote,
 };

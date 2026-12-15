@@ -17,7 +17,7 @@ const MainContainer = styled.main`
     padding: 40px 20px;
 
     /* 세로 중앙 고정 및 내부 요소 높이 확장을 위해 추가 */
-    display: flex;
+    
 `;
 
 function MainLayout() {
