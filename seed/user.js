@@ -15,12 +15,12 @@ async function generateUsers(count) {
             // 손쉬운 도구는 '시간'을 이용할 수 있음
 
             // 날짜를 사용하는 방법으로 한다면
-            // Date.now() : 현재 시간을 구함
+            // Date.now() : 현재 시간의 밀리초 값
             // .toString() : 문자열로 변환
             // .slice(-4) : 마지막의 4자리만 가져옮
 
             // random 사용하는 방법
-            // Math.random() : 랜덤한 숫자를 만드는 메서드
+            // Math.random() : 랜덤한 숫자를 만드는 메서드 (0이하 ~ 1미만 소수점 19자리)
             // .toString(숫자) : 숫자 진법을 통해 string으로 변환함  => 36진법은 0~9, a~z까지 사용 가능
             const unique = Math.random().toString(36).slice(-5);
 

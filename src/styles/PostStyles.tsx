@@ -237,7 +237,7 @@ export const ResultBar = styled.div<{ $width: string; $color: string }>`
     padding: 0 20px;
     color: #ffffff;
     font-weight: 700;
-    font-size: 15px;
+    font-size: 16px;
     transition: width 1s;
     overflow: hidden;
     white-space: nowrap; // 칸이 좁아져도 글자 줄바꿈이 일어나지 않도록 함
