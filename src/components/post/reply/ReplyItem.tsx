@@ -3,14 +3,18 @@ import { ReplyContent, ReplyHeader, StyledReplyItem } from "../../../styles/Repl
 import Button from "../../common/button/Button.tsx";
 import { useAuthStore } from "../../../stores/authStore.ts";
 import replyApi from "../../../api/user/replyApi.ts";
+import { useState } from "react";
+import ReplyForm from "./ReplyForm.tsx";
 
 type Props = {
     item: Reply;
     loadReplyList: () => Promise<void>;
+    postId: number;
 };
 
-function ReplyItem({ item, loadReplyList }: Props) {
+function ReplyItem({ item, loadReplyList, postId }: Props) {
     const { user } = useAuthStore();
+    const [isEditing, setIsEditing] = useState(false);
 
     const handleDelete = async () => {
         try {
@@ -42,7 +46,12 @@ function ReplyItem({ item, loadReplyList }: Props) {
                 </div>
                 {item.user.id === user?.id && (
                     <div style={{ display: "flex", gap: "6px" }}>
-                        <Button color={"warning"} variant={"text"}>
+                        <Button
+                            color={"warning"}
+                            variant={"text"}
+                            onClick={() => {
+                                setIsEditing(!isEditing);
+                            }}>
                             수정
                         </Button>
                         <Button color={"error"} variant={"text"} onClick={handleDelete}>
@@ -51,7 +60,17 @@ function ReplyItem({ item, loadReplyList }: Props) {
                     </div>
                 )}
             </ReplyHeader>
-            <ReplyContent>{item.content}</ReplyContent>
+            {isEditing ? (
+                <ReplyForm
+                    postId={postId}
+                    loadReplyList={loadReplyList}
+                    isEditing={isEditing}
+                    setIsEditing={setIsEditing}
+                    reply={item}
+                />
+            ) : (
+                <ReplyContent>{item.content}</ReplyContent>
+            )}
         </StyledReplyItem>
     );
 }

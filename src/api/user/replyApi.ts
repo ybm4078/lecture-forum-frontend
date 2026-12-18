@@ -22,6 +22,11 @@ const createReply = async (postId: number, input: ReplyInputType) => {
     return response.data.data;
 };
 
+const updateReply = async (replyId: number, input: ReplyInputType) => {
+    const response = await axiosInstance.patch(`/reply/${replyId}`, input);
+    return response.data.data;
+}
+
 const deleteReply = async (replyId:number) => {
     await axiosInstance.delete(`/reply/${replyId}`);
 }
@@ -30,5 +35,6 @@ const deleteReply = async (replyId:number) => {
 export default {
     fetchReplyList,
     createReply,
+    updateReply,
     deleteReply,
 };
