@@ -22,8 +22,13 @@ const createReply = async (postId: number, input: ReplyInputType) => {
     return response.data.data;
 };
 
+const deleteReply = async (replyId:number) => {
+    await axiosInstance.delete(`/reply/${replyId}`);
+}
+
 
 export default {
     fetchReplyList,
     createReply,
+    deleteReply,
 };
