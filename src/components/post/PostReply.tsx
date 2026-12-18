@@ -38,7 +38,9 @@ function PostReply({ postId }: Props) {
     };
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         loadReplyList().then(() => {});
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     // const deleteReplyFromList = (replyId: number) => {

@@ -13,6 +13,9 @@ import { useEffect, useState } from "react";
 import type { Post } from "../../types/post.type.ts";
 import postApi from "../../api/user/postApi.ts";
 import Pagination from "../../components/common/pagination/Pagination.tsx";
+import { LuMessageSquare } from "react-icons/lu";
+import { GiCrossedSwords } from "react-icons/gi";
+import styled from "styled-components";
 
 
 function PostListPage() {
@@ -84,8 +87,21 @@ function PostListPage() {
                                 <BoardTd className={"title-cell"}>
                                     <Link to={`/post/${item.id}`}>
                                         {item.title}
-                                         {item._count &&
-                                            `(${item._count.replies} / ${item._count.votes})`}
+                                        {item._count && (
+                                            <CountBadge>
+                                                <span>(</span>
+                                                <CountItem $color="#3B82F6">
+                                                    <LuMessageSquare size={14} />
+                                                    {item._count.replies}
+                                                </CountItem>
+                                                <span>/</span>
+                                                <CountItem $color="#EF4444">
+                                                    <GiCrossedSwords size={14} />
+                                                    {item._count.votes}
+                                                </CountItem>
+                                                <span>)</span>
+                                            </CountBadge>
+                                        )}
                                     </Link>
                                 </BoardTd>
                                 <BoardTd>{item.user && item.user.nickname}</BoardTd>
@@ -118,3 +134,19 @@ function PostListPage() {
 
 export default PostListPage;
 
+const CountBadge = styled.span`
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    font-size: 14px;
+    color: #64748b;
+`;
+
+const CountItem = styled.span<{ $color?: string }>`
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: ${props => props.$color};
+    font-weight: 500;
+`;
