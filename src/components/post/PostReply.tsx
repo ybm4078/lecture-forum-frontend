@@ -5,6 +5,7 @@ import { EmptyMessage, ReplyContainer, ReplyList, ReplyTitle } from "../../style
 import { LuMessageSquare } from "react-icons/lu";
 import ReplyForm from "./reply/ReplyForm.tsx";
 import ReplyItem from "./reply/ReplyItem.tsx";
+import Pagination from "../common/pagination/Pagination.tsx";
 
 type Props = {
     postId: number;
@@ -24,9 +25,10 @@ function PostReply({ postId }: Props) {
     const [list, setList] = useState<Reply[]>([]);
     const [total, setTotal] = useState(0);
 
-    const loadReplyList = async () => {
+    const loadReplyList = async (p?:number) => {
+        if (!p) p =1
         try {
-            const result = await replyApi.fetchReplyList(postId, page, SIZE);
+            const result = await replyApi.fetchReplyList(postId, p, SIZE);
             setList(result.list);
             setTotal(result.total);
             setPage(result.page);
@@ -61,9 +63,16 @@ function PostReply({ postId }: Props) {
             <ReplyList>
                 {list.length === 0 && <EmptyMessage>등록된 댓글이 없습니다.</EmptyMessage>}
                 {list.map(item => (
-                    <ReplyItem key={item.id} item={item} loadReplyList={loadReplyList} postId={postId} />
+                    <ReplyItem
+                        key={item.id}
+                        item={item}
+                        loadReplyList={loadReplyList}
+                        postId={postId}
+                    />
                 ))}
             </ReplyList>
+
+            <Pagination currentPage={page} totalPage={Math.ceil(total/SIZE)} onPageChange={loadReplyList} small={true} />
         </ReplyContainer>
     );
 }
