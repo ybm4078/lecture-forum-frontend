@@ -283,3 +283,20 @@ export const RevoteButton = styled.button`
         color: ${props => props.theme.color.text.default};
     }
 `;
+
+export const CountBadge = styled.span`
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    font-size: 14px;
+    color: #64748b;
+`;
+
+export const CountItem = styled.span<{ $color?: string }>`
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: ${props => props.$color};
+    font-weight: 500;
+`;

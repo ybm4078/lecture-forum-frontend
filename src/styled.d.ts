@@ -6,6 +6,7 @@ declare module "styled-components" {
             background: {
                 default: string;    // 기본 배경색
                 paper: string;      // 카드에 사용할 배경색
+                img: string;
             }
             text: {
                 default: string;    // 기본 글자색

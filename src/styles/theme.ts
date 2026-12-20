@@ -1,10 +1,13 @@
 import type { DefaultTheme } from "styled-components";
+import lightImg from "./img/light-img.png";
+import darkImg from "./img/dark-img.png";
 
 export const lightTheme: DefaultTheme = {
     color: {
         background: {
             default: "#F3F4F6",
             paper: "#FFFFFF",
+            img:`url(${lightImg})`
         },
         text: {
             default: "#1F2937",
@@ -23,8 +26,9 @@ export const lightTheme: DefaultTheme = {
 export const darkTheme: DefaultTheme = {
     color: {
         background: {
-            default:"#111827",
-            paper:"#1F2937"
+            default: "#111827",
+            paper: "#1F2937",
+            img: `url(${darkImg})`,
         },
         text: {
             default: "#F9FAFB",
@@ -37,5 +41,5 @@ export const darkTheme: DefaultTheme = {
         error: "#F87171",
         warning: "#FBBF24",
         info: "#60A5FA",
-    }
-}
+    },
+};

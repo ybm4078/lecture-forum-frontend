@@ -5,6 +5,8 @@ import {
     BoardTd,
     BoardTh,
     BoardWrapper,
+    CountBadge,
+    CountItem,
     PostContainer,
     PostPageHeader,
     PostTitle,
@@ -15,7 +17,6 @@ import postApi from "../../api/user/postApi.ts";
 import Pagination from "../../components/common/pagination/Pagination.tsx";
 import { LuMessageSquare } from "react-icons/lu";
 import { GiCrossedSwords } from "react-icons/gi";
-import styled from "styled-components";
 
 
 function PostListPage() {
@@ -133,20 +134,3 @@ function PostListPage() {
 }
 
 export default PostListPage;
-
-const CountBadge = styled.span`
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-left: 8px;
-    font-size: 14px;
-    color: #64748b;
-`;
-
-const CountItem = styled.span<{ $color?: string }>`
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    color: ${props => props.$color};
-    font-weight: 500;
-`;
