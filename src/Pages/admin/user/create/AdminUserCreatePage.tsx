@@ -37,22 +37,28 @@ function AdminUserCreatePage() {
         resolver: zodResolver(adminCreateUserSchema),
         mode: "onBlur",
     });
+    
+    const onsubmit = async (input: AdminCreateUserInputType) => {
+        const formattedPhone = input.phoneNumber
+            .replace(/^(\d{3})(\d{4})(\d{4})$/, "$1-$2-$3");
 
-    const onsubmit =async (input: AdminCreateUserInputType) => {
         try {
-            await adminUserApi.createUser(input);   // 함수를 실행했을 때 return값이 있어도 필요 없으면 안 받아도 됨
+            await adminUserApi.createUser({
+                ...input,
+                phoneNumber: formattedPhone,
+            }); // 함수를 실행했을 때 return값이 있어도 필요 없으면 안 받아도 됨
             alert("사용자 생성이 완료되었습니다.");
             navigate("/admin/user");
         } catch (error) {
             console.log(error);
-            let errorMessage = "회원가입 중 오류가 발생했습니다."
+            let errorMessage = "회원가입 중 오류가 발생했습니다.";
             if (axios.isAxiosError(error)) {
                 errorMessage = error.response?.data?.errorMessage || errorMessage;
             } else if (error instanceof Error) {
                 // axios 에러가 아니라 javascript 표준 에러 형식이라면,
                 errorMessage = error.message;
             }
-            setError("root",{message: errorMessage})
+            setError("root", { message: errorMessage });
         }
     };
 

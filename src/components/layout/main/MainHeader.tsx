@@ -47,6 +47,10 @@ const Nav = styled.nav`
     flex: 1;
 `;
 
+const CategoryNumber = styled.span`
+    color: ${props => props.theme.color.primary};
+`;
+
 const NavItem = styled(Link)`
     font-size: 16px;
     font-weight: 600;
@@ -91,7 +95,10 @@ function MainHeader() {
 
                 <Nav>
                     {list.map(item => (
-                        <NavItem key={item.id} to={`/category/${item.id}`}>{item.name}</NavItem>
+                        <NavItem key={item.id} to={`/category/${item.id}`}>
+                            {item.name}
+                            {item._count && <CategoryNumber>({item._count.posts})</CategoryNumber>}
+                        </NavItem>
                     ))}
                 </Nav>
 

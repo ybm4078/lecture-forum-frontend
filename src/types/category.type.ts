@@ -11,5 +11,6 @@ export type Category = {
     updatedAt: Date;
     name: string;
     status: CategoryState;
+    _count?: {posts: number} ;
 };
 
