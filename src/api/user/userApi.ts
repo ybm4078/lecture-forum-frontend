@@ -1,6 +1,7 @@
 import axiosInstance from "../axiosInstance.ts";
 import type { User } from "../../types/user.type.ts";
 import type { UpdateUserInputType } from "../../schemas/user/updateUserSchema.ts";
+import type { UpdatePasswordInputType } from "../../schemas/user/updatePasswordSchema.ts";
 
 const getMe = async (): Promise<User> => {
     const response = await axiosInstance.get("/user"); // 팝업에 가려진 부분 (예: axiosInstance.get 또는 api.get)
@@ -13,7 +14,15 @@ const updateUser = async (input:UpdateUserInputType):Promise<User> => {
 };
 
 
+const updatePassword = async (
+    input: Omit<UpdatePasswordInputType, "confirmPassword">,
+): Promise<User> => {
+    const response = await axiosInstance.put("/user", input);
+    return response.data.data;
+};
+
 export default {
     getMe,
     updateUser,
+    updatePassword,
 };
