@@ -1,7 +1,8 @@
 import styled from "styled-components";
 import MainHeader from "../components/layout/main/MainHeader.tsx";
 import MainFooter from "../components/layout/main/MainFooter.tsx";
-import { Outlet } from "react-router";
+import { Outlet, useLocation } from "react-router";
+import MainImage from "../components/layout/main/MainImage.tsx";
 
 const LayoutWrapper = styled.div`
     display: flex;
@@ -15,15 +16,16 @@ const MainContainer = styled.main`
     max-width: 1000px;
     margin: 0 auto;
     padding: 40px 20px;
-
-    /* 세로 중앙 고정 및 내부 요소 높이 확장을 위해 추가 */
-    
 `;
 
 function MainLayout() {
+    const location = useLocation();
+    const isHome = location.pathname === "/";
+
     return (
         <LayoutWrapper>
             <MainHeader />
+            {isHome && <MainImage />}
             <MainContainer>
                 <Outlet />
             </MainContainer>

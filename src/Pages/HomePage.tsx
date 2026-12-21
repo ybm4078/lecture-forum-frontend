@@ -1,4 +1,3 @@
-import styled from "styled-components";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import type { Post } from "../types/post.type.ts";
@@ -17,16 +16,6 @@ import {
 } from "../styles/PostStyles.tsx";
 import { LuMessageSquare } from "react-icons/lu";
 import { GiCrossedSwords } from "react-icons/gi";
-
-const Image = styled.div`
-    background-image: ${props => props.theme.color.background.img};
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    width: 100%;
-    height: 300px;
-    margin-top: -50px;
-`;
 
 // 각 카테고리 섹션에 담길 데이터 타입
 interface CategorySection {
@@ -74,7 +63,6 @@ function HomePage() {
 
     return (
         <PostContainer>
-            <Image />
 
             {sections.map(({ category, posts, total }) => (
                 <div key={category.id} style={{ marginBottom: "48px" }}>

@@ -1,6 +1,6 @@
 import type { DefaultTheme } from "styled-components";
-import lightImg from "./img/light-img.png";
-import darkImg from "./img/dark-img.png";
+import lightImg from "./img/light-img1.png";
+import darkImg from "./img/dark-img1.png";
 
 export const lightTheme: DefaultTheme = {
     color: {
