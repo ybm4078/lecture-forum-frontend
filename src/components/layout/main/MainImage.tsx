@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 const Image = styled.div`
     background-image: ${props => props.theme.color.background.img};
-    background-size: 100% 100%;
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     width: 100%;
