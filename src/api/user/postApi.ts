@@ -48,6 +48,14 @@ const cancelVote = async (id:number) => {
     await axiosInstance.delete(`/post/${id}/vote`);
 }
 
+const mypagePostList = async (
+    page: number,
+    size: number,
+): Promise<PaginationResponseType<Post>> => {
+    const response = await axiosInstance.get("/post/mypage", { params: { page, size } });
+    return response.data.data;
+};
+
 export default {
     createPost,
     fetchPostList,
@@ -56,4 +64,5 @@ export default {
     deletePost,
     votePost,
     cancelVote,
+    mypagePostList,
 };

@@ -8,6 +8,8 @@ import styled from "styled-components";
 import { Link } from "react-router";
 
 const myNavList = [
+    { path: "/mypage/post", label: "내가 쓴 글", icon: <FiUser size={18} /> },
+    { path: "/mypage/reply", label: "내가 쓴 댓글", icon: <FiUser size={18} /> },
     { path: "/mypage/update-user", label: "회원정보변경", icon: <FiUser size={18} /> },
     { path: "/mypage/update-password", label: "비밀번호수정", icon: <FiLock size={18} /> },
     { path: "/mypage/inquiry", label: "1:1 문의", icon: <FiMessageSquare size={18} /> },

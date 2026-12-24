@@ -1,11 +1,22 @@
-import { Link, useSearchParams } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
 import type { Inquiry } from "../../../types/inquiry.type.ts";
 import adminInquiryApi from "../../../api/admin/adminInquiryApi.ts";
-import { BoardTable, BoardTd, BoardTh, BoardWrapper, PostContainer, PostPageHeader, PostTitle } from "../../../styles/PostStyles.tsx";
+import {
+    BoardTable,
+    BoardTd,
+    BoardTh,
+    BoardWrapper,
+    PostContainer,
+    PostPageHeader,
+    PostTitle,
+    Tr,
+} from "../../../styles/PostStyles.tsx";
 import Pagination from "../../../components/common/pagination/Pagination.tsx";
 
 function AdminInquiryListPage() {
+    const navigate = useNavigate();
+
     const [searchParams, setSearchParams] = useSearchParams();
     const page = Number(searchParams.get("page")) || 1;
     const SIZE = 20;
@@ -60,13 +71,9 @@ function AdminInquiryListPage() {
                             </tr>
                         )}
                         {list.map(item => (
-                            <tr key={item.id}>
+                            <Tr key={item.id} onClick={() => navigate(`/admin/inquiry/${item.id}`)}>
                                 <BoardTd>{item.id}</BoardTd>
-                                <BoardTd className={"title-cell"}>
-                                    <Link to={`/admin/inquiry/${item.id}`}>
-                                        {item.title}
-                                    </Link>
-                                </BoardTd>
+                                <BoardTd className={"title-cell"}>{item.title}</BoardTd>
                                 <BoardTd>{item.user && item.user.nickname}</BoardTd>
                                 <BoardTd>
                                     {new Date(item.createdAt).toLocaleString("ko-KR", {
@@ -76,7 +83,7 @@ function AdminInquiryListPage() {
                                     })}
                                 </BoardTd>
                                 <BoardTd>{item.answer && "답변완료"}</BoardTd>
-                            </tr>
+                            </Tr>
                         ))}
                     </tbody>
                 </BoardTable>

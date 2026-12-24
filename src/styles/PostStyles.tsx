@@ -144,6 +144,10 @@ export const BoardTh = styled.th<{ $width?: string }>`
     color: ${props => props.theme.color.text.disabled};
     text-align: center;
 `;
+export const Tr = styled.tr`
+    cursor: pointer;
+`;
+
 
 export const BoardTd = styled.td<{ $align?: "left" | "center" | "right" }>`
     padding: 16px;

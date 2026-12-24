@@ -26,6 +26,9 @@ import InquiryUpdatePage from "../Pages/mypage/inquiry/update/InquiryUpdatePage.
 import AdminInquiryListPage from "../Pages/admin/inquriry/AdminInquiryListPage.tsx";
 import AdminInquiryDetailPage from "../Pages/admin/inquriry/detail/AdminInquiryDetailPage.tsx";
 import AdminNoticeList from "../Pages/admin/notice/AdminNoticeList.tsx";
+import MypagePostList from "../Pages/mypage/my/MypagePostList.tsx";
+import MypageReplyList from "../Pages/mypage/my/MypageReplyList.tsx";
+import MypageWithdraw from "../Pages/mypage/my/MypageWithdraw.tsx";
 
 // express (백엔드)에서 처럼, 검증 절차를 통해 사용자의 집입을 막을 필요가 있음
 // react-router 패키지에서는 "로더(loader)" 라는 기능을 제공함
@@ -104,8 +107,11 @@ const router = createBrowserRouter([
                 element: <MypageLayout />,
                 loader: userLoader,
                 children: [
+                    { path: "post", element: <MypagePostList /> },
+                    { path: "reply", element: <MypageReplyList /> },
                     { path: "update-user", element: <MypageUpdateUser /> },
                     { path: "update-password", element: <MypageUpdatePasswordPage /> },
+                    { path: "withdraw", element: <MypageWithdraw /> },
                     {
                         path: "inquiry",
                         children: [

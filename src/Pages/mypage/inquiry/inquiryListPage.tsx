@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
 import type { Inquiry } from "../../../types/inquiry.type.ts";
 import inquiryApi from "../../../api/user/inquiryApi.ts";
@@ -9,12 +9,13 @@ import {
     BoardWrapper,
     PostContainer,
     PostPageHeader,
-    PostTitle,
+    PostTitle, Tr,
 } from "../../../styles/PostStyles.tsx";
 import Button from "../../../components/common/button/Button.tsx";
 import Pagination from "../../../components/common/pagination/Pagination.tsx";
 
 function InquiryListPage() {
+    const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
     const page = Number(searchParams.get("page")) || 1;
     const SIZE = 20;
@@ -75,11 +76,11 @@ function InquiryListPage() {
                             </tr>
                         )}
                         {list.map(item => (
-                            <tr key={item.id}>
+                            <Tr
+                                key={item.id}
+                                onClick={() => navigate(`/mypage/inquiry/${item.id}`)}>
                                 <BoardTd>{item.id}</BoardTd>
-                                <BoardTd className={"title-cell"}>
-                                    <Link to={`/mypage/inquiry/${item.id}`}>{item.title}</Link>
-                                </BoardTd>
+                                <BoardTd className={"title-cell"}>{item.title}</BoardTd>
                                 <BoardTd>
                                     {/*
                                          Date 클래스의 메서드 중 toLocaleString()
@@ -92,7 +93,7 @@ function InquiryListPage() {
                                     })}
                                 </BoardTd>
                                 <BoardTd>{item.answer && "답변완료"}</BoardTd>
-                            </tr>
+                            </Tr>
                         ))}
                     </tbody>
                 </BoardTable>

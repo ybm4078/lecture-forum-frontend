@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import type { Post } from "../types/post.type.ts";
 import { CategoryState, type Category } from "../types/category.type.ts"; // 경로에 맞게 수정
@@ -13,6 +13,7 @@ import {
     PostContainer,
     PostPageHeader,
     PostTitle,
+    Tr,
 } from "../styles/PostStyles.tsx";
 import { LuMessageSquare } from "react-icons/lu";
 import { GiCrossedSwords } from "react-icons/gi";
@@ -25,6 +26,7 @@ interface CategorySection {
 }
 
 function HomePage() {
+    const navigate = useNavigate();
     const [sections, setSections] = useState<CategorySection[]>([]);
 
     useEffect(() => {
@@ -63,7 +65,6 @@ function HomePage() {
 
     return (
         <PostContainer>
-
             {sections.map(({ category, posts, total }) => (
                 <div key={category.id} style={{ marginBottom: "48px" }}>
                     <PostPageHeader>
@@ -86,27 +87,27 @@ function HomePage() {
                                     </tr>
                                 ) : (
                                     posts.map(item => (
-                                        <tr key={item.id}>
+                                        <Tr
+                                            key={item.id}
+                                            onClick={() => navigate(`/post/${item.id}`)}>
                                             {/* 제목 영역이 남은 공간을 모두 차지하도록 */}
                                             <BoardTd className={"title-cell"}>
-                                                <Link to={`/post/${item.id}`}>
-                                                    {item.title}
-                                                    {item._count && (
-                                                        <CountBadge>
-                                                            <span>(</span>
-                                                            <CountItem $color="#3B82F6">
-                                                                <LuMessageSquare size={14} />
-                                                                {item._count.replies}
-                                                            </CountItem>
-                                                            <span>/</span>
-                                                            <CountItem $color="#EF4444">
-                                                                <GiCrossedSwords size={14} />
-                                                                {item._count.votes}
-                                                            </CountItem>
-                                                            <span>)</span>
-                                                        </CountBadge>
-                                                    )}
-                                                </Link>
+                                                {item.title}
+                                                {item._count && (
+                                                    <CountBadge>
+                                                        <span>(</span>
+                                                        <CountItem $color="#3B82F6">
+                                                            <LuMessageSquare size={14} />
+                                                            {item._count.replies}
+                                                        </CountItem>
+                                                        <span>/</span>
+                                                        <CountItem $color="#EF4444">
+                                                            <GiCrossedSwords size={14} />
+                                                            {item._count.votes}
+                                                        </CountItem>
+                                                        <span>)</span>
+                                                    </CountBadge>
+                                                )}
                                             </BoardTd>
                                             {/* 작성자 및 작성일만 심플하게 표시 */}
                                             <BoardTd style={{ width: "15%", textAlign: "center" }}>
@@ -118,7 +119,7 @@ function HomePage() {
                                                     day: "2-digit",
                                                 })}
                                             </BoardTd>
-                                        </tr>
+                                        </Tr>
                                     ))
                                 )}
                             </tbody>

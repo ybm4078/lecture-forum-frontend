@@ -31,10 +31,19 @@ const deleteReply = async (replyId:number) => {
     await axiosInstance.delete(`/reply/${replyId}`);
 }
 
+const mypageReplyList = async (
+    page: number,
+    size: number,
+): Promise<PaginationResponseType<Reply>> => {
+    const response = await axiosInstance.get("/reply/mypage", { params: { page, size } });
+    return response.data.data;
+};
+
 
 export default {
     fetchReplyList,
     createReply,
     updateReply,
     deleteReply,
+    mypageReplyList,
 };

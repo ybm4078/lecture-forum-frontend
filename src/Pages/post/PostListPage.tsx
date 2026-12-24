@@ -1,4 +1,4 @@
-import { Link, useParams, useSearchParams } from "react-router";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import Button from "../../components/common/button/Button.tsx";
 import {
     BoardTable,
@@ -10,6 +10,7 @@ import {
     PostContainer,
     PostPageHeader,
     PostTitle,
+    Tr,
 } from "../../styles/PostStyles.tsx";
 import { useEffect, useState } from "react";
 import type { Post } from "../../types/post.type.ts";
@@ -20,6 +21,7 @@ import { GiCrossedSwords } from "react-icons/gi";
 
 
 function PostListPage() {
+    const navigate = useNavigate();
     // /category/:id
     const { id: categoryId } = useParams<{ id: string }>();
     const [searchParams, setSearchParams] = useSearchParams();
@@ -83,27 +85,25 @@ function PostListPage() {
                             </tr>
                         )}
                         {list.map(item => (
-                            <tr key={item.id}>
+                            <Tr key={item.id} onClick={() => navigate(`/post/${item.id}`)}>
                                 <BoardTd>{item.id}</BoardTd>
                                 <BoardTd className={"title-cell"}>
-                                    <Link to={`/post/${item.id}`}>
-                                        {item.title}
-                                        {item._count && (
-                                            <CountBadge>
-                                                <span>(</span>
-                                                <CountItem $color="#3B82F6">
-                                                    <LuMessageSquare size={14} />
-                                                    {item._count.replies}
-                                                </CountItem>
-                                                <span>/</span>
-                                                <CountItem $color="#EF4444">
-                                                    <GiCrossedSwords size={14} />
-                                                    {item._count.votes}
-                                                </CountItem>
-                                                <span>)</span>
-                                            </CountBadge>
-                                        )}
-                                    </Link>
+                                    {item.title}
+                                    {item._count && (
+                                        <CountBadge>
+                                            <span>(</span>
+                                            <CountItem $color="#3B82F6">
+                                                <LuMessageSquare size={14} />
+                                                {item._count.replies}
+                                            </CountItem>
+                                            <span>/</span>
+                                            <CountItem $color="#EF4444">
+                                                <GiCrossedSwords size={14} />
+                                                {item._count.votes}
+                                            </CountItem>
+                                            <span>)</span>
+                                        </CountBadge>
+                                    )}
                                 </BoardTd>
                                 <BoardTd>{item.user && item.user.nickname}</BoardTd>
                                 <BoardTd>
@@ -118,7 +118,7 @@ function PostListPage() {
                                     })}
                                 </BoardTd>
                                 <BoardTd>{item.views}</BoardTd>
-                            </tr>
+                            </Tr>
                         ))}
                     </tbody>
                 </BoardTable>
