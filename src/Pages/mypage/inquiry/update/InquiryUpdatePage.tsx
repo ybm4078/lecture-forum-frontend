@@ -1,7 +1,6 @@
 import { useNavigate, useParams } from "react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { type InquiryInputType, inquirySchema } from "../../../../schemas/inquiry/InquirySchema.ts";
 import { useEffect } from "react";
 import inquiryApi from "../../../../api/user/inquiryApi.ts";
 import {
@@ -15,6 +14,7 @@ import InputGroup from "../../../../components/common/input/InputGroup.tsx";
 import TextareaGroup from "../../../../components/common/textarea/TextareaGroup.tsx";
 import { AdminButtonGroup } from "../../../../styles/AdminStyles.tsx";
 import Button from "../../../../components/common/button/Button.tsx";
+import { type InquiryInputType, inquirySchema } from "../../../../schemas/inquiry/inquirySchema.ts";
 
 function InquiryUpdatePage() {
     const { id } = useParams<{ id: string }>();
