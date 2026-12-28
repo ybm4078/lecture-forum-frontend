@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from "react-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Inquiry } from "../../../../types/inquiry.type.ts";
 import adminInquiryApi from "../../../../api/admin/adminInquiryApi.ts";
 import {
@@ -20,9 +20,14 @@ function AdminInquiryDetailPage() {
     const navigate = useNavigate();
 
     const [inquiry, setInquiry] = useState<Inquiry | null>(null);
-    const [isEdit,setIsEdit] = useState(false)
+    const [isEdit, setIsEdit] = useState(false);
 
-    const loadInquiry = async () => {
+    // useCallBack을 안 썼을 때의 문제점
+    // loadInquiry은 AdminInquiryDetailPage가 화면에 뜰 때 1번 밖에 안 만들어짐
+    // 이건, inquiryId가 바뀌어도 loadInquiry 함수는 달라지지 않음
+    // useEffect와 동일하게 useCallback 의존성 배열을 맞춰서 useEffect가 재발동될 때 새로운 loadInquiry를 만들어서 쓰도록
+
+    const loadInquiry = useCallback(async () => {
         const parseId = Number(inquiryId);
         if (isNaN(parseId)) return;
 
@@ -33,7 +38,8 @@ function AdminInquiryDetailPage() {
             console.log(error);
             alert("1:1 문의글을 불러오는데 실패했습니다.");
         }
-    };
+    }, [inquiryId]);
+
     useEffect(() => {
         loadInquiry().then(() => {});
     }, [inquiryId]);
