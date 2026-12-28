@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from "react-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Inquiry } from "../../../../types/inquiry.type.ts";
 import inquiryApi from "../../../../api/user/inquiryApi.ts";
 import {
@@ -20,7 +20,7 @@ function InquiryDetailPage() {
 
     const [inquiry, setInquiry] = useState<Inquiry | null>(null);
 
-    const loadInquiry = async () => {
+    const loadInquiry = useCallback(async () => {
         const parseId = Number(id);
         if (isNaN(parseId)) return;
 
@@ -31,7 +31,7 @@ function InquiryDetailPage() {
             console.log(error);
             alert("1:1 문의글을 불러오는데 실패했습니다.");
         }
-    };
+    }, [id]);
 
     useEffect(() => {
         loadInquiry().then(() => {});

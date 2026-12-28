@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from "react-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Post, Vote } from "../../../types/post.type.ts";
 import postApi from "../../../api/user/postApi.ts";
 import {
@@ -25,7 +25,7 @@ function PostDetailPage() {
     const [post, setPost] = useState<Post | null>(null);
     const [vote, setVote] = useState<Vote | null>(null);
 
-    const loadPost = async () => {
+    const loadPost = useCallback(async () => {
         const parseId = Number(id);
         if (isNaN(parseId)) return;
 
@@ -37,7 +37,7 @@ function PostDetailPage() {
             console.log(error);
             alert("게시글을 불러오는데 실패했습니다.");
         }
-    };
+    }, [id]);
 
     useEffect(() => {
 

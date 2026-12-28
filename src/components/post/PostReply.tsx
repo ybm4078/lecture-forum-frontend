@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Reply } from "../../types/reply.type.ts";
 import replyApi from "../../api/user/replyApi.ts";
 import { EmptyMessage, ReplyContainer, ReplyList, ReplyTitle } from "../../styles/ReplyStyles.tsx";
@@ -25,8 +25,8 @@ function PostReply({ postId }: Props) {
     const [list, setList] = useState<Reply[]>([]);
     const [total, setTotal] = useState(0);
 
-    const loadReplyList = async (p?:number) => {
-        if (!p) p =1
+    const loadReplyList = useCallback(async (p?: number) => {
+        if (!p) p = 1;
         try {
             const result = await replyApi.fetchReplyList(postId, p, SIZE);
             setList(result.list);
@@ -35,7 +35,7 @@ function PostReply({ postId }: Props) {
         } catch (error) {
             console.log(error);
         }
-    };
+    }, []);
 
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect

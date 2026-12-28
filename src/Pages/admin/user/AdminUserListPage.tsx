@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { RoleType, type User } from "../../../types/user.type.ts";
 import adminUserApi from "../../../api/admin/adminUserApi.ts";
 import {
@@ -42,7 +42,7 @@ function AdminUserListPage() {
     const SIZE = 20;
     const totalPage = Math.ceil(total / SIZE);
 
-    const loadList = async () => {
+    const loadList = useCallback(async () => {
         try {
             const result = await adminUserApi.fetchUserList(page, SIZE);
             setList(result.list);
@@ -52,7 +52,7 @@ function AdminUserListPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [page]);
 
     useEffect(() => {
         // 사용자의 스크롤을 이동시키는 명령
