@@ -102,6 +102,7 @@ function MainHeader() {
                 </Nav>
 
                 <NavGroup>
+                    <NavItem to={"/notice"}>공지사항</NavItem>
                     <Button
                         color={theme === "light" ? "warning" : "info"}
                         variant={"icon"}

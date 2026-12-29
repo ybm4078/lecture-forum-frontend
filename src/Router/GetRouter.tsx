@@ -29,6 +29,8 @@ import AdminNoticeList from "../Pages/admin/notice/AdminNoticeList.tsx";
 import MypagePostList from "../Pages/mypage/my/MypagePostList.tsx";
 import MypageReplyList from "../Pages/mypage/my/MypageReplyList.tsx";
 import MypageWithdraw from "../Pages/mypage/my/MypageWithdraw.tsx";
+import NoticeListPage from "../Pages/notice/NoticeListPage.tsx";
+import NoticeDetailPage from "../Pages/notice/detail/NoticeDetailPage.tsx";
 
 // express (백엔드)에서 처럼, 검증 절차를 통해 사용자의 집입을 막을 필요가 있음
 // react-router 패키지에서는 "로더(loader)" 라는 기능을 제공함
@@ -53,7 +55,7 @@ const adminLoader = () => {
         alert("관리자만 접근할 수 있는 페이지입니다.");
         return redirect("/");
     }
-}
+};
 
 // 비회원만 들어갈수 있게 만든 로더
 const guestLoader = () => {
@@ -64,7 +66,7 @@ const guestLoader = () => {
     }
 
     return null;
-}
+};
 
 // 회원만 들어갈수 있게 만든 로더
 const userLoader = () => {
@@ -76,7 +78,7 @@ const userLoader = () => {
     }
 
     return null;
-}
+};
 
 const router = createBrowserRouter([
     {
@@ -126,6 +128,13 @@ const router = createBrowserRouter([
                             },
                         ],
                     },
+                ],
+            },
+            {
+                path: "notice",
+                children: [
+                    { index: true, element: <NoticeListPage /> },
+                    { path: ":id", element: <NoticeDetailPage /> },
                 ],
             },
         ],
