@@ -1,6 +1,7 @@
 import styled from "styled-components";
+import { Link } from "react-router";
 
-const Image = styled.div`
+const Image = styled(Link)`
     background-image: ${props => props.theme.color.background.img};
     background-size: cover;
     background-position: center;
@@ -65,7 +66,7 @@ const BannerDivider = styled.div`
 
 function MainImage() {
     return (
-        <Image>
+        <Image to={"/notice"}>
             <Div1>
                 <BannerBadge>공지사항</BannerBadge>
                 <BannerTitle>

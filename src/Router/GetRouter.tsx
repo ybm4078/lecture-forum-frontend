@@ -25,12 +25,13 @@ import InquiryDetailPage from "../Pages/mypage/inquiry/detail/InquiryDetailPage.
 import InquiryUpdatePage from "../Pages/mypage/inquiry/update/InquiryUpdatePage.tsx";
 import AdminInquiryListPage from "../Pages/admin/inquriry/AdminInquiryListPage.tsx";
 import AdminInquiryDetailPage from "../Pages/admin/inquriry/detail/AdminInquiryDetailPage.tsx";
-import AdminNoticeList from "../Pages/admin/notice/AdminNoticeList.tsx";
 import MypagePostList from "../Pages/mypage/my/MypagePostList.tsx";
 import MypageReplyList from "../Pages/mypage/my/MypageReplyList.tsx";
 import MypageWithdraw from "../Pages/mypage/my/MypageWithdraw.tsx";
 import NoticeListPage from "../Pages/notice/NoticeListPage.tsx";
 import NoticeDetailPage from "../Pages/notice/detail/NoticeDetailPage.tsx";
+import AdminNoticeCreatePage from "../Pages/admin/notice/create/AdminNoticeCreatePage.tsx";
+import AdminNoticeUpdatePage from "../Pages/admin/notice/update/AdminNoticeUpdatePage.tsx";
 
 // express (백엔드)에서 처럼, 검증 절차를 통해 사용자의 집입을 막을 필요가 있음
 // react-router 패키지에서는 "로더(loader)" 라는 기능을 제공함
@@ -169,7 +170,12 @@ const router = createBrowserRouter([
             },
             {
                 path: "notice",
-                children: [{ index: true, element: <AdminNoticeList /> }],
+                children: [
+                    { index: true, element: <NoticeListPage /> },
+                    { path: ":id", element: <NoticeDetailPage /> },
+                    { path: "create", element: <AdminNoticeCreatePage /> },
+                    { path: "update/:id", element: <AdminNoticeUpdatePage /> },
+                ],
             },
         ],
     },

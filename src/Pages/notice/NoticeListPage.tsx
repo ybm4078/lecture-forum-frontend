@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from "react-router";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
 import type { Notice } from "../../types/notice.type.ts";
 import NoticeApi from "../../api/user/noticeApi.ts";
@@ -13,8 +13,12 @@ import {
     Tr,
 } from "../../styles/PostStyles.tsx";
 import Pagination from "../../components/common/pagination/Pagination.tsx";
+import Button from "../../components/common/button/Button.tsx";
 
 function NoticeListPage() {
+    const location = useLocation()
+    const isAdmin = location.pathname.startsWith("/admin");
+
     const navigate = useNavigate();
 
     const [searchParams, setSearchParams] = useSearchParams();
@@ -51,6 +55,15 @@ function NoticeListPage() {
                 <PostTitle>
                     공지사항 <small>총 {total}개의 글</small>
                 </PostTitle>
+                {isAdmin && (
+                    <Button
+                        color={"primary"}
+                        variant={"contained"}
+                        as={Link}
+                        to={`/admin/notice/create`}>
+                        글쓰기
+                    </Button>
+                )}
             </PostPageHeader>
 
             <BoardWrapper>
@@ -66,15 +79,17 @@ function NoticeListPage() {
                     <tbody>
                         {list.length === 0 && (
                             <tr>
-                                <BoardTd colSpan={5}>아직 작성된 게시글이 없습니다.</BoardTd>
+                                <BoardTd colSpan={4}>아직 작성된 게시글이 없습니다.</BoardTd>
                             </tr>
                         )}
                         {list.map(item => (
-                            <Tr key={item.id} onClick={() => navigate(`/notice/${item.id}`)}>
+                            <Tr
+                                key={item.id}
+                                onClick={() =>
+                                    navigate(isAdmin ? `/admin/notice/${item.id}` : `/notice/${item.id}`)
+                                }>
                                 <BoardTd>{item.id}</BoardTd>
-                                <BoardTd className={"title-cell"}>
-                                    {item.title}
-                                </BoardTd>
+                                <BoardTd className={"title-cell"}>{item.title}</BoardTd>
                                 <BoardTd>
                                     {new Date(item.createdAt).toLocaleString("ko-KR", {
                                         year: "numeric",

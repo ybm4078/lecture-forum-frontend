@@ -90,7 +90,7 @@ function PostUpdatePage() {
                 <FormDivider />
 
                 <AdminButtonGroup $align={"right"}>
-                    <Button color={"primary"} variant={"text"} onClick={() => navigate(-1)}>
+                    <Button color={"primary"} type={"button"} variant={"text"} onClick={() => navigate(-1)}>
                         취소
                     </Button>
                     <Button
