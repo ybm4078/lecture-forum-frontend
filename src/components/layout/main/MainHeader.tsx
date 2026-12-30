@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { IoIosChatbubbles } from "react-icons/io";
 import Button from "../../common/button/Button.tsx";
 import { IoMoon, IoSunny } from "react-icons/io5";
@@ -50,12 +50,20 @@ const CategoryNumber = styled.span`
     color: ${props => props.theme.color.primary};
 `;
 
-const NavItem = styled(Link)`
+const NavItem = styled(Link)<{ $isActive: boolean }>`
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 64px;
+    padding: 0 4px;
     font-size: 16px;
     font-weight: 600;
-    color: ${props => props.theme.color.text.default};
-    transition: all 0.3;
+    color: ${props =>  props.theme.color.text.default};
+    border-bottom: 3px solid
+        ${props => (props.$isActive ? props.theme.color.primary : "transparent")};
+    transition: all 0.2s ease;
 `;
+
 
 const NavGroup = styled.nav`
     display: flex;
@@ -64,6 +72,7 @@ const NavGroup = styled.nav`
 `;
 
 function MainHeader() {
+    const location = useLocation();
     const { theme, onChangeTheme } = useThemeStore();
     const { isLoggedIn, user, logout } = useAuthStore();
 
@@ -93,12 +102,17 @@ function MainHeader() {
                 </Logo>
 
                 <Nav>
-                    {list.map(item => (
-                        <NavItem key={item.id} to={`/category/${item.id}`}>
-                            {item.name}
-                            {item._count && <CategoryNumber>({item._count.posts})</CategoryNumber>}
-                        </NavItem>
-                    ))}
+                    {list.map(item => {
+                        const isActive = location.pathname.startsWith(`/category/${item.id}`);
+
+                        return (
+                            <NavItem key={item.id} $isActive={isActive} to={`/category/${item.id}`}>
+                                {item.name}
+                                {item._count && (
+                                    <CategoryNumber>({item._count.posts})</CategoryNumber>
+                                )}
+                            </NavItem>
+                        );})}
                 </Nav>
 
                 <NavGroup>
@@ -111,7 +125,11 @@ function MainHeader() {
                     </Button>
                     {isLoggedIn && user ? (
                         <>
-                            <Button color={"primary"} variant={"icon"} as={Link} to={"/mypage/update-user"}>
+                            <Button
+                                color={"primary"}
+                                variant={"icon"}
+                                as={Link}
+                                to={"/mypage/update-user"}>
                                 <FiUser size={20} />
                             </Button>
                             {user.role === RoleType.ADMIN && (

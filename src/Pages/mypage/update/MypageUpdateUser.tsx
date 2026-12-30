@@ -36,7 +36,7 @@ function MypageUpdateUser() {
     useEffect(() => {
         const loadUser = async () => {
             try {
-                const result = await userApi.getMe();
+                const result = await userApi.getMy();
                 setValues({
                     nickname: result.nickname,
                     email: result.email,

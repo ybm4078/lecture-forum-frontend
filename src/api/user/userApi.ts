@@ -8,6 +8,11 @@ const getMe = async (): Promise<User> => {
     return response.data.data;
 };
 
+const getMy = async (): Promise<User> => {
+    const response = await axiosInstance.get("/user/getmy"); // 팝업에 가려진 부분 (예: axiosInstance.get 또는 api.get)
+    return response.data.data;
+};
+
 const updateUser = async (input:UpdateUserInputType):Promise<User> => {
     const response = await axiosInstance.patch("/user", input);
     return response.data.data;
@@ -26,6 +31,7 @@ const updatePassword = async (
 
 export default {
     getMe,
+    getMy,
     updateUser,
     updatePassword,
 };

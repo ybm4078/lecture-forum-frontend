@@ -5,6 +5,7 @@ import { RouterProvider } from "react-router";
 import GetRouter from "./Router/GetRouter.tsx";
 import { useThemeStore } from "./stores/themeStore.ts";
 import GlobalStyle from "./styles/GlobalStyle.ts";
+import AuthProvider from "./provider/auth/AuthProvider.tsx";
 
 
 function App() {
@@ -13,7 +14,9 @@ function App() {
     return (
         <ThemeProvider theme={theme === "light" ? lightTheme : darkTheme}>
             <GlobalStyle />
-            <RouterProvider router={GetRouter} />
+            <AuthProvider>
+                <RouterProvider router={GetRouter} />
+            </AuthProvider>
         </ThemeProvider>
     );
 }
