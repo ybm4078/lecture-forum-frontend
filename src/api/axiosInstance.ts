@@ -45,6 +45,35 @@ api.interceptors.request.use(config => {
     return config;
 })
 
+// api.interceptors.response 에는 그렇게 axios를 사용해서 요청한 응답이 도착했을 떄
+// 응답을 실제 사용하기 이전, 해야할 일에 대해서 등록할 수 있음
+api.interceptors.response.use(response => {
+    // 응답이 정상적일 때 무엇을 해야되는가
+    return response;
+}, error => {
+    // 200번 대가 아니라, 다른 번(4xx, 5xx일 떄 무엇을 해야하는가)
+    if(axios.isAxiosError(error) && error.response?.status === 401) {
+        // AuthStore에 존재하는 isLoggedIn, user, token를 날려야 함
+        const { token, logout } = useAuthStore.getState();
+
+        if (token) {
+            logout();
+
+            // 지금 코드로는, 이 사용자를 그래도 '그 주소'에 남겨두어도
+            // loader가 동작해서 후처리를 진행해줄 것임
+            // 사용자를 이동시킬 필요가 있었다면
+            // 이 곳은 컴포넌트가 아님. useNavigate를 쓸 수 없음
+            // redirect(""); -> 순수 Javascript가 제공하는 기능
+            // window에 접근해서 제공되는 기능을 이용해야 함
+            // 여기서 이야기하는 window는 이 프로그램이 구동 줄인 웹브라우저를 뜻함
+            window.location.replace("/auth/login");
+        }
+    }
+
+    // axios를 사용할 떄에는 호불부에는 try-catch가 존재하고
+    // 호불부에 있는 일꾼이 실패를 인지할 수 있도록 reject하면서 그 내용에 error를 담아줌
+    return Promise.reject(error);
+});
 
 
 

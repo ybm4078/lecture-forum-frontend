@@ -37,7 +37,7 @@ function HomePage() {
 
                 // 2. ACTIVE 상태인 카테고리만 필터링
                 const activeCategories = categories.filter(
-                    cat => cat.status === CategoryState.ACTIVE,
+                    item => item.status === CategoryState.ACTIVE,
                 );
 
                 // 3. 활성 카테고리별로 최신글 5개씩 동시 요청
