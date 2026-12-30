@@ -43,7 +43,7 @@ function HomePage() {
                 // 3. 활성 카테고리별로 최신글 5개씩 동시 요청
                 const results = await Promise.all(
                     activeCategories.map(async category => {
-                        const res = await postApi.fetchPostList(category.id, 1, 5);
+                        const res = await postApi.fetchPostList( 1, 5,category.id,);
                         return {
                             category,
                             posts: res.list,
