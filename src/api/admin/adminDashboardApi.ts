@@ -4,9 +4,21 @@ import type { Post } from "../../types/post.type.ts";
 import type { Inquiry } from "../../types/inquiry.type.ts";
 
 const getDashboard = async (): Promise<{
-    userList: User[];
-    postList: Post[];
-    inquiryList: Inquiry[];
+    users: {
+        list: User[];
+        total: number;
+        deletedTotal: number;
+    };
+    posts: {
+        list: Post[];
+        total: number;
+        deletedTotal: number;
+    };
+    inquiry: {
+        list: Inquiry[];
+        total: number;
+        deletedTotal: number;
+    };
 }> => {
     const response = await axiosInstance.get("/admin/dashboard");
     return response.data.data;
