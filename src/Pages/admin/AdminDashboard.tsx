@@ -1,7 +1,5 @@
-import type { Inquiry } from "../../types/inquiry.type.ts";
 import { useEffect, useState } from "react";
-import { RoleType, type User } from "../../types/user.type.ts";
-import type { Post } from "../../types/post.type.ts";
+import { RoleType,} from "../../types/user.type.ts";
 import {
     AdminContainer,
     AdminLoadingText,
@@ -18,16 +16,10 @@ import adminDashboardApi from "../../api/admin/adminDashboardApi.ts";
 import Badge from "../../components/common/badge/Badge.tsx";
 import { StatCard, StatGrid, StatLabel, StatValue } from "../../styles/DashbordStyles.ts";
 
+type DashboardData = Awaited<ReturnType<typeof adminDashboardApi.getDashboard>>;
+
 function AdminDashboard() {
-    const [recentUser, setRecentUser] = useState<User[]>([]);
-    const [userTotal, setUserTotal] = useState<number>(0);
-    const [userDeletedTotal, setUserDeletedTotal] = useState<number>(0);
-    const [recentPost, setRecentPost] = useState<Post[]>([]);
-    const [postTotal, setPostTotal] = useState<number>(0);
-    const [postDeletedTotal, setPostDeletedTotal] = useState<number>(0);
-    const [recentInquiry, setRecentInquiry] = useState<Inquiry[]>([]);
-    const [inquiryTotal, setInquiryTotal] = useState<number>(0);
-    const [inquiryDeletedTotal, setInquiryDeletedTotal] = useState<number>(0);
+    const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
 
     const [isLoading, setIsLoading] = useState(true);
 
@@ -35,15 +27,7 @@ function AdminDashboard() {
         const loadDashboardDate = async () => {
             try {
                 const result = await adminDashboardApi.getDashboard();
-                setRecentUser(result.users.list);
-                setUserTotal(result.users.total);
-                setUserDeletedTotal(result.users.deletedTotal);
-                setRecentPost(result.posts.list);
-                setPostTotal(result.posts.total);
-                setPostDeletedTotal(result.posts.deletedTotal);
-                setRecentInquiry(result.inquiry.list);
-                setInquiryTotal(result.inquiry.total);
-                setInquiryDeletedTotal(result.inquiry.deletedTotal);
+                setDashboardData(result);
 
             } catch (error) {
                 console.log(error);
@@ -54,6 +38,26 @@ function AdminDashboard() {
         };
         loadDashboardDate().then(()=>{});
     }, []);
+
+    if (isLoading || !dashboardData) {
+        return (
+            <AdminContainer>
+                <AdminPageHeader>
+                    <AdminTitle>관리자 대시보드</AdminTitle>
+                </AdminPageHeader>
+                <Card>
+                    <AdminLoadingText>불러오는 중...</AdminLoadingText>
+                </Card>
+            </AdminContainer>
+        );
+    }
+
+    const {
+        users: { list: recentUser, total: userTotal, deletedTotal: userDeletedTotal },
+        posts: { list: recentPost, total: postTotal, deletedTotal: postDeletedTotal },
+        inquiry: { list: recentInquiry, total: inquiryTotal, deletedTotal: inquiryDeletedTotal },
+    } = dashboardData;
+
     return (
         <AdminContainer>
             <AdminPageHeader>

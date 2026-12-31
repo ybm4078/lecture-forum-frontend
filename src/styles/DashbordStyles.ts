@@ -8,8 +8,8 @@ export const StatGrid = styled.div`
 `;
 
 export const StatCard = styled.div`
-    background-color: rgba(15, 23, 42, 0.45); /* 카드 내부보다 한 톤 어두운 배경 */
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: ${props => props.theme.color.background.default};
+    border: 1px solid ${props => props.theme.color.divider};
     border-radius: 8px;
     padding: 18px 20px;
     display: flex;
@@ -26,16 +26,16 @@ export const StatLabel = styled.span`
 export const StatValue = styled.div<{ $variant?: "active" | "deleted" }>`
     font-size: 24px;
     font-weight: 700;
-    color: ${({ $variant }) => {
+    color: ${({ $variant, theme }) => {
         if ($variant === "active") return "#34d399"; /* 답변완료 뱃지와 톤을 맞춘 민트/그린 */
         if ($variant === "deleted") return "#f87171"; /* 탈퇴 강조용 소프트 레드 */
-        return "#f8fafc"; /* 총 사용자는 깔끔한 화이트 */
+        return theme.color.text.default; /* 총 사용자는 깔끔한 화이트 */
     }};
 
     span {
         font-size: 14px;
         font-weight: 400;
-        color: #94a3b8;
+        color: ${props => props.theme.color.text.disabled};
         margin-left: 4px;
     }
 `;
